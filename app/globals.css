@@ -1,0 +1,52 @@
+:root {
+  /* --- Color tokens --- */
+  --bg-void: #05060a;
+  --bg-deep: #0b0d12;
+  --accent-ember: #ff7a3c;
+  --accent-ember-soft: #ffb27a;
+  --accent-blue: #4fa8ff;
+  --accent-blue-soft: #9fd0ff;
+  --text-primary: #f5f3ef;
+  --text-muted: rgba(245, 243, 239, 0.62);
+  --text-faint: rgba(245, 243, 239, 0.38);
+  --glass-bg: rgba(255, 255, 255, 0.06);
+  --glass-bg-strong: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-blur: 18px;
+
+  /* --- Type --- */
+  --font-display: "Anton", "Arial Narrow", sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg-void);
+}
+
+body {
+  background: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

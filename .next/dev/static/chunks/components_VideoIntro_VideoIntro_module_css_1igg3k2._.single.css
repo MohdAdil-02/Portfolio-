@@ -1,0 +1,356 @@
+/* [project]/components/VideoIntro/VideoIntro.module.css [app-client] (css) */
+.VideoIntro-module__EWLV3a__hero {
+  background: var(--bg-void);
+  width: 100%;
+  height: 100svh;
+  position: relative;
+}
+
+.VideoIntro-module__EWLV3a__stage {
+  isolation: isolate;
+  width: 100%;
+  height: 100svh;
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+}
+
+.VideoIntro-module__EWLV3a__bgVideo {
+  object-fit: cover;
+  filter: blur(38px) saturate(1.15) brightness(.55);
+  opacity: .75;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  transform: scale(1.15);
+}
+
+.VideoIntro-module__EWLV3a__fgVideo {
+  object-fit: cover;
+  object-position: center 30%;
+  z-index: 1;
+  filter: saturate(1.05) contrast(1.03);
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+
+.VideoIntro-module__EWLV3a__gradientBottom {
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(to top, #05060af5 0%, #05060ab8 18%, #05060a40 42%, #05060a00 62%);
+  position: absolute;
+  inset: 0;
+}
+
+.VideoIntro-module__EWLV3a__gradientTop {
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(#05060abf 0%, #05060a1a 28%, #05060a00 50%);
+  position: absolute;
+  inset: 0;
+}
+
+.VideoIntro-module__EWLV3a__vignette {
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(at 50% 45%, #05060a00 40%, #05060a8c 100%);
+  position: absolute;
+  inset: 0;
+}
+
+.VideoIntro-module__EWLV3a__videoFallback {
+  z-index: 1;
+  text-align: center;
+  background: radial-gradient(at 50% 40%, #ff7a3c14, #05060a 70%);
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 0 24px;
+  display: flex;
+  position: absolute;
+  inset: 0;
+}
+
+.VideoIntro-module__EWLV3a__videoFallbackTitle {
+  font-family: var(--font-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--accent-ember-soft);
+  font-size: 13px;
+}
+
+.VideoIntro-module__EWLV3a__videoFallbackText {
+  max-width: 440px;
+  font-family: var(--font-body);
+  color: var(--text-faint);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.VideoIntro-module__EWLV3a__videoFallbackText code {
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  background: #ffffff0f;
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+
+.VideoIntro-module__EWLV3a__particleLayer {
+  z-index: 3;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  position: absolute;
+  inset: 0;
+}
+
+.VideoIntro-module__EWLV3a__soundHint {
+  z-index: 6;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 999px;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px 9px 12px;
+  font-size: 11px;
+  transition: background .3s, border-color .3s, transform .3s;
+  display: inline-flex;
+  position: absolute;
+  top: 28px;
+  right: 28px;
+}
+
+.VideoIntro-module__EWLV3a__soundHint:hover {
+  background: var(--glass-bg-strong);
+  transform: translateY(-1px);
+}
+
+.VideoIntro-module__EWLV3a__soundHintPulse {
+  background: var(--accent-ember);
+  border-radius: 50%;
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  animation: 1.8s ease-out infinite VideoIntro-module__EWLV3a__pulseDot;
+  box-shadow: 0 0 #ff7a3c99;
+}
+
+@keyframes VideoIntro-module__EWLV3a__pulseDot {
+  0% {
+    box-shadow: 0 0 #ff7a3c8c;
+  }
+
+  70% {
+    box-shadow: 0 0 0 8px #ff7a3c00;
+  }
+
+  100% {
+    box-shadow: 0 0 #ff7a3c00;
+  }
+}
+
+.VideoIntro-module__EWLV3a__content {
+  z-index: 5;
+  max-width: 1400px;
+  padding: 0 clamp(20px, 6vw, 96px);
+  position: absolute;
+  bottom: 14%;
+  left: 0;
+  right: 0;
+}
+
+.VideoIntro-module__EWLV3a__eyebrow {
+  font-family: var(--font-mono);
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--accent-ember-soft);
+  margin-bottom: clamp(14px, 2vw, 22px);
+  font-size: clamp(10px, 1.1vw, 13px);
+}
+
+.VideoIntro-module__EWLV3a__name {
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: clamp(20px, 3vw, 32px);
+  line-height: .92;
+  display: flex;
+}
+
+.VideoIntro-module__EWLV3a__nameLine {
+  font-family: var(--font-display);
+  letter-spacing: -.01em;
+  color: var(--text-primary);
+  text-shadow: 0 0 60px #ff8a4c2e, 0 4px 40px #00000080;
+  font-size: clamp(38px, 7.5vw, 108px);
+  font-weight: 400;
+}
+
+.VideoIntro-module__EWLV3a__subtitle {
+  max-width: 620px;
+  font-family: var(--font-body);
+  color: var(--text-muted);
+  font-size: clamp(14px, 1.5vw, 19px);
+  font-weight: 300;
+  line-height: 1.55;
+}
+
+.VideoIntro-module__EWLV3a__controls {
+  z-index: 6;
+  gap: 10px;
+  display: flex;
+  position: absolute;
+  bottom: clamp(28px, 4vw, 44px);
+  right: clamp(20px, 6vw, 96px);
+}
+
+.VideoIntro-module__EWLV3a__glassButton {
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  width: 46px;
+  height: 46px;
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  color: var(--text-primary);
+  cursor: pointer;
+  border-radius: 50%;
+  justify-content: center;
+  align-items: center;
+  transition: background .3s, border-color .3s, transform .3s, box-shadow .3s;
+  display: inline-flex;
+}
+
+.VideoIntro-module__EWLV3a__glassButton:hover {
+  background: var(--glass-bg-strong);
+  border-color: #ffb27a66;
+  transform: translateY(-2px);
+  box-shadow: 0 0 24px #ff7a3c2e;
+}
+
+.VideoIntro-module__EWLV3a__glassButton:active {
+  transform: translateY(0);
+}
+
+.VideoIntro-module__EWLV3a__glassButton:focus-visible {
+  outline: 2px solid var(--accent-blue-soft);
+  outline-offset: 2px;
+}
+
+.VideoIntro-module__EWLV3a__scrollIndicator {
+  z-index: 6;
+  cursor: pointer;
+  color: var(--text-faint);
+  background: none;
+  border: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  display: flex;
+  position: absolute;
+  bottom: clamp(28px, 4vw, 44px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.VideoIntro-module__EWLV3a__scrollLabel {
+  font-family: var(--font-mono);
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  font-size: 10px;
+  transition: color .3s;
+}
+
+.VideoIntro-module__EWLV3a__scrollIndicator:hover .VideoIntro-module__EWLV3a__scrollLabel {
+  color: var(--text-muted);
+}
+
+.VideoIntro-module__EWLV3a__scrollLine {
+  background: linear-gradient(#f5f3ef59, #f5f3ef00);
+  width: 1px;
+  height: 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.VideoIntro-module__EWLV3a__scrollPulse {
+  background: linear-gradient(to bottom,
+    #ff7a3c00,
+    var(--accent-ember-soft) 60%,
+    var(--accent-blue-soft));
+  width: 100%;
+  height: 20px;
+  animation: 2.4s ease-in-out infinite VideoIntro-module__EWLV3a__scrollFall;
+  position: absolute;
+  top: -20px;
+  left: 0;
+}
+
+@keyframes VideoIntro-module__EWLV3a__scrollFall {
+  0% {
+    opacity: 0;
+    top: -20px;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    top: 48px;
+  }
+}
+
+@media (max-width: 768px) {
+  .VideoIntro-module__EWLV3a__content {
+    padding: 0 20px;
+    bottom: 18%;
+  }
+
+  .VideoIntro-module__EWLV3a__fgVideo {
+    object-position: center 22%;
+  }
+
+  .VideoIntro-module__EWLV3a__controls {
+    bottom: 92px;
+    right: 20px;
+  }
+
+  .VideoIntro-module__EWLV3a__glassButton {
+    width: 42px;
+    height: 42px;
+  }
+
+  .VideoIntro-module__EWLV3a__soundHint {
+    padding: 8px 14px 8px 10px;
+    font-size: 10px;
+    top: 20px;
+    right: 20px;
+  }
+}
+
+@media (max-width: 420px) {
+  .VideoIntro-module__EWLV3a__nameLine {
+    font-size: clamp(52px, 16vw, 88px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .VideoIntro-module__EWLV3a__soundHintPulse, .VideoIntro-module__EWLV3a__scrollPulse {
+    animation: none;
+  }
+}
+
+/*# sourceMappingURL=components_VideoIntro_VideoIntro_module_css_1igg3k2._.single.css.map*/

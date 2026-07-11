@@ -1,0 +1,111 @@
+/* [project]/components/Experience/Experience.module.css [app-client] (css) */
+.Experience-module__2pCZCq__experience {
+  background: var(--bg-deep);
+  border-top: 1px solid #ffffff0f;
+  padding: clamp(96px, 14vw, 180px) clamp(20px, 6vw, 96px);
+  position: relative;
+}
+
+.Experience-module__2pCZCq__inner {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.Experience-module__2pCZCq__eyebrow {
+  font-family: var(--font-mono);
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--accent-ember-soft);
+  margin-bottom: 20px;
+  font-size: 12px;
+}
+
+.Experience-module__2pCZCq__heading {
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  margin-bottom: clamp(56px, 6vw, 72px);
+  font-size: clamp(26px, 3.6vw, 40px);
+  font-weight: 500;
+}
+
+.Experience-module__2pCZCq__timeline {
+  flex-direction: column;
+  display: flex;
+}
+
+.Experience-module__2pCZCq__item {
+  grid-template-columns: 24px 1fr;
+  gap: 24px;
+  display: grid;
+}
+
+.Experience-module__2pCZCq__itemMarker {
+  flex-direction: column;
+  align-items: center;
+  display: flex;
+}
+
+.Experience-module__2pCZCq__itemDot {
+  background: var(--accent-ember);
+  border-radius: 50%;
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  margin-top: 6px;
+  box-shadow: 0 0 12px #ff7a3c80;
+}
+
+.Experience-module__2pCZCq__itemLine {
+  background: var(--glass-border);
+  flex: 1;
+  width: 1px;
+  margin-top: 6px;
+}
+
+.Experience-module__2pCZCq__item:last-child .Experience-module__2pCZCq__itemLine {
+  display: none;
+}
+
+.Experience-module__2pCZCq__itemContent {
+  padding-bottom: clamp(40px, 5vw, 56px);
+}
+
+.Experience-module__2pCZCq__itemYear {
+  font-family: var(--font-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  font-size: 11px;
+}
+
+.Experience-module__2pCZCq__itemTitle {
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  margin: 8px 0 4px;
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 500;
+}
+
+.Experience-module__2pCZCq__itemOrg {
+  font-family: var(--font-body);
+  color: var(--accent-blue-soft);
+  margin-bottom: 14px;
+  font-size: 13.5px;
+}
+
+.Experience-module__2pCZCq__itemPoints {
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 18px;
+  display: flex;
+}
+
+.Experience-module__2pCZCq__itemPoints li {
+  font-family: var(--font-body);
+  color: var(--text-muted);
+  font-size: 14.5px;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+/*# sourceMappingURL=components_Experience_Experience_module_css_1igg3k2._.single.css.map*/

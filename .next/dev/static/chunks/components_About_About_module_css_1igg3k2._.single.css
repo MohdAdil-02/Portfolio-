@@ -1,0 +1,89 @@
+/* [project]/components/About/About.module.css [app-client] (css) */
+.About-module__OtWT4W__about {
+  background: var(--bg-deep);
+  border-top: 1px solid #ffffff0f;
+  padding: clamp(96px, 14vw, 180px) clamp(20px, 6vw, 96px);
+  position: relative;
+}
+
+.About-module__OtWT4W__inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.About-module__OtWT4W__eyebrow {
+  font-family: var(--font-mono);
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--accent-ember-soft);
+  margin-bottom: 20px;
+  font-size: 12px;
+}
+
+.About-module__OtWT4W__heading {
+  font-family: var(--font-body);
+  letter-spacing: -.01em;
+  color: var(--text-primary);
+  max-width: 18ch;
+  margin-bottom: 32px;
+  font-size: clamp(28px, 4vw, 46px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.About-module__OtWT4W__accent {
+  color: var(--accent-ember-soft);
+}
+
+.About-module__OtWT4W__body {
+  font-family: var(--font-body);
+  color: var(--text-muted);
+  max-width: 68ch;
+  margin-bottom: clamp(48px, 6vw, 72px);
+  font-size: clamp(15px, 1.4vw, 18px);
+  font-weight: 300;
+  line-height: 1.75;
+}
+
+.About-module__OtWT4W__statRow {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(20px, 4vw, 40px);
+  display: flex;
+}
+
+.About-module__OtWT4W__stat {
+  flex-direction: column;
+  gap: 6px;
+  display: flex;
+}
+
+.About-module__OtWT4W__statValue {
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.About-module__OtWT4W__statLabel {
+  font-family: var(--font-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  font-size: 11px;
+}
+
+.About-module__OtWT4W__statDivider {
+  background: var(--glass-border);
+  width: 1px;
+  height: 36px;
+}
+
+@media (max-width: 640px) {
+  .About-module__OtWT4W__statDivider {
+    display: none;
+  }
+}
+
+/*# sourceMappingURL=components_About_About_module_css_1igg3k2._.single.css.map*/
