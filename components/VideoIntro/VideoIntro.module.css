@@ -1,421 +1,223 @@
 .hero {
   position: relative;
-  width: 100%;
-  height: 100vh;
-  height: 100svh;
-  background: var(--bg-void);
+  isolation: isolate;
+  overflow: clip;
+  border-bottom: 1px solid var(--glass-border);
+  background:
+    radial-gradient(ellipse at 84% 25%, rgb(119 73 244 / 0.19), transparent 45%),
+    radial-gradient(ellipse at 13% 94%, rgb(83 50 177 / 0.12), transparent 44%),
+    var(--bg-void);
+}
+
+.hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  background-image:
+    linear-gradient(rgb(204 189 255 / 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(204 189 255 / 0.09) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: linear-gradient(135deg, transparent 24%, black 85%);
+  opacity: 0.45;
 }
 
 .stage {
-  position: sticky;
-  top: 0;
-  width: 100%;
-  height: 100vh;
-  height: 100svh;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-/* --- Video layers --------------------------------------------------- */
-
-.bgVideo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: blur(38px) saturate(1.15) brightness(0.55);
-  transform: scale(1.15); /* hide blur edge artifacts */
-  opacity: 0.75;
-  z-index: 0;
-}
-
-.fgVideo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 30%;
-  z-index: 1;
-  filter: saturate(1.05) contrast(1.03);
-}
-
-/* --- Gradient overlays for cinematic mood + legibility --------------- */
-
-.gradientBottom {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background: linear-gradient(
-    to top,
-    rgba(5, 6, 10, 0.96) 0%,
-    rgba(5, 6, 10, 0.72) 18%,
-    rgba(5, 6, 10, 0.25) 42%,
-    rgba(5, 6, 10, 0) 62%
-  );
-  pointer-events: none;
-}
-
-.gradientTop {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background: linear-gradient(
-    to bottom,
-    rgba(5, 6, 10, 0.75) 0%,
-    rgba(5, 6, 10, 0.1) 28%,
-    rgba(5, 6, 10, 0) 50%
-  );
-  pointer-events: none;
-}
-
-.vignette {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background: radial-gradient(
-    ellipse at 50% 45%,
-    rgba(5, 6, 10, 0) 40%,
-    rgba(5, 6, 10, 0.55) 100%
-  );
-  pointer-events: none;
-}
-
-/* --- Video fallback (shown if the source fails to load) --------------- */
-
-.videoFallback {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
+  width: var(--page-width);
+  margin: auto;
+  min-height: clamp(580px, 75svh, 760px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+  gap: clamp(2rem, 5.2vw, 5rem);
   align-items: center;
-  justify-content: center;
-  gap: 10px;
-  text-align: center;
-  padding: 0 24px;
-  background: radial-gradient(
-    ellipse at 50% 40%,
-    rgba(255, 122, 60, 0.08),
-    rgba(5, 6, 10, 1) 70%
-  );
+  padding-block: clamp(7rem, 12vw, 10rem) clamp(3.75rem, 7vw, 7rem);
 }
 
-.videoFallbackTitle {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  letter-spacing: 0.08em;
+.content,
+.media {
+  animation: enter 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.media {
+  min-width: 0;
+  animation-delay: 110ms;
+}
+
+.eyebrow,
+.caption {
+  color: var(--accent-blue-soft);
+  font: 500 0.8125rem var(--font-mono);
+  letter-spacing: 0.065em;
   text-transform: uppercase;
-  color: var(--accent-ember-soft);
-}
-
-.videoFallbackText {
-  max-width: 440px;
-  font-family: var(--font-body);
-  font-size: 13px;
-  color: var(--text-faint);
-  line-height: 1.6;
-}
-
-.videoFallbackText code {
-  font-family: var(--font-mono);
-  color: var(--text-muted);
-  background: rgba(255, 255, 255, 0.06);
-  padding: 1px 6px;
-  border-radius: 4px;
-}
-
-/* --- Three.js particle layer ---------------------------------------- */
-
-.particleLayer {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  mix-blend-mode: screen;
-}
-
-/* --- Sound hint badge ------------------------------------------------- */
-
-.soundHint {
-  position: absolute;
-  top: 28px;
-  right: 28px;
-  z-index: 6;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 16px 9px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--glass-border);
-  background: var(--glass-bg);
-  backdrop-filter: blur(var(--glass-blur));
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  color: var(--text-primary);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
-}
-
-.soundHint:hover {
-  background: var(--glass-bg-strong);
-  transform: translateY(-1px);
-}
-
-.soundHintPulse {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent-ember);
-  box-shadow: 0 0 0 0 rgba(255, 122, 60, 0.6);
-  animation: pulseDot 1.8s ease-out infinite;
-  flex-shrink: 0;
-}
-
-@keyframes pulseDot {
-  0% {
-    box-shadow: 0 0 0 0 rgba(255, 122, 60, 0.55);
-  }
-  70% {
-    box-shadow: 0 0 0 8px rgba(255, 122, 60, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(255, 122, 60, 0);
-  }
-}
-
-/* --- Content overlay --------------------------------------------------- */
-
-.content {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 14%;
-  z-index: 5;
-  padding: 0 clamp(20px, 6vw, 96px);
-  max-width: 1400px;
-}
-
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: clamp(10px, 1.1vw, 13px);
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--accent-ember-soft);
-  margin-bottom: clamp(14px, 2vw, 22px);
 }
 
 .name {
-  display: flex;
-  flex-direction: column;
-  line-height: 0.92;
-  gap: 8px;
-  margin-bottom: clamp(20px, 3vw, 32px);
+  margin: 0.9rem 0 1.4rem;
+  font-size: clamp(3.75rem, 7.25vw, 7.2rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.085em;
 }
 
-.nameLine {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(38px, 7.5vw, 108px);
-  letter-spacing: -0.01em;
-  color: var(--text-primary);
-  text-shadow: 0 0 60px rgba(255, 138, 76, 0.18), 0 4px 40px rgba(0, 0, 0, 0.5);
-  overflow-wrap: break-word;
-  word-break: break-word;
-  max-width: 100%;
+.name > span {
+  display: block;
+  color: var(--accent-blue-soft);
+}
+
+.period {
+  color: var(--accent-ember);
 }
 
 .subtitle {
-  max-width: 620px;
-  font-family: var(--font-body);
-  font-weight: 300;
-  font-size: clamp(14px, 1.5vw, 19px);
-  line-height: 1.55;
+  max-width: 36ch;
   color: var(--text-muted);
+  font-size: clamp(1rem, 1.5vw, 1.17rem);
+  line-height: 1.65;
 }
 
-/* --- Playback controls -------------------------------------------------- */
-
-.controls {
-  position: absolute;
-  bottom: clamp(28px, 4vw, 44px);
-  right: clamp(20px, 6vw, 96px);
-  z-index: 6;
+.actions {
   display: flex;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.65rem;
 }
 
-.glassButton {
+.primary,
+.secondary,
+.play {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  border: 1px solid var(--glass-border);
-  background: var(--glass-bg);
-  backdrop-filter: blur(var(--glass-blur));
-  -webkit-backdrop-filter: blur(var(--glass-blur));
+  min-height: 46px;
+  padding: 0.65rem 1.13rem;
+  border: 1px solid transparent;
+  border-radius: 0.7rem;
+  font: 650 0.93rem var(--font-body);
+  text-decoration: none;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+
+.primary {
+  background: var(--accent-blue-soft);
+  color: #140d24;
+}
+
+.primary:hover {
+  background: #e4dcff;
+}
+
+.secondary {
+  border-color: var(--glass-border);
   color: var(--text-primary);
-  cursor: pointer;
-  transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease,
-    box-shadow 0.3s ease;
+  background: var(--glass-bg);
 }
 
-.glassButton:hover {
-  background: var(--glass-bg-strong);
-  border-color: rgba(255, 178, 122, 0.4);
-  box-shadow: 0 0 24px rgba(255, 122, 60, 0.18);
-  transform: translateY(-2px);
+.secondary:hover {
+  border-color: var(--accent-blue-soft);
 }
 
-.glassButton:active {
-  transform: translateY(0);
+.frame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  align-items: end;
+  justify-items: start;
+  aspect-ratio: 1.26;
+  border-radius: 1.35rem;
+  border: 1px solid rgb(222 206 255 / 0.28);
+  background: #191428;
+  box-shadow: 0 25px 75px rgb(0 0 0 / 0.43);
+  padding: 1rem;
 }
 
-.glassButton:focus-visible {
-  outline: 2px solid var(--accent-blue-soft);
-  outline-offset: 2px;
-}
-
-/* --- Scroll indicator ----------------------------------------------- */
-
-.scrollIndicator {
+.frame::after {
   position: absolute;
-  bottom: clamp(28px, 4vw, 44px);
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 6;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  background: none;
-  border: none;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  background: linear-gradient(0deg, rgb(12 8 22 / 0.72), transparent 43%);
+}
+
+.poster {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center 44%;
+}
+
+.play {
+  gap: 0.65rem;
   cursor: pointer;
-  color: var(--text-faint);
+  color: white;
+  border-color: rgb(255 255 255 / 0.4);
+  background: rgb(18 12 31 / 0.88);
+  backdrop-filter: blur(8px);
 }
 
-.scrollLabel {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  transition: color 0.3s ease;
+.play:hover {
+  background: #302045;
 }
 
-.scrollIndicator:hover .scrollLabel {
+.playIcon {
+  width: 0;
+  height: 0;
+  border-block: 0.34rem solid transparent;
+  border-left: 0.55rem solid var(--accent-blue-soft);
+}
+
+.caption {
+  padding-top: 0.8rem;
   color: var(--text-muted);
 }
 
-.scrollLine {
-  position: relative;
-  width: 1px;
-  height: 48px;
-  background: linear-gradient(
-    to bottom,
-    rgba(245, 243, 239, 0.35),
-    rgba(245, 243, 239, 0)
-  );
-  overflow: hidden;
+.dialog {
+  margin: auto;
+  width: min(92vw, 820px);
+  max-height: 90dvh;
+  border-radius: 1rem;
+  border: 1px solid var(--glass-border);
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  padding: clamp(0.8rem, 3vw, 1.5rem);
 }
 
-.scrollPulse {
-  position: absolute;
-  top: -20px;
-  left: 0;
-  width: 100%;
-  height: 20px;
-  background: linear-gradient(
-    to bottom,
-    rgba(255, 122, 60, 0),
-    var(--accent-ember-soft) 60%,
-    var(--accent-blue-soft)
-  );
-  animation: scrollFall 2.4s ease-in-out infinite;
+.dialog::backdrop {
+  background: rgb(7 4 14 / 0.84);
+  backdrop-filter: blur(8px);
 }
 
-@keyframes scrollFall {
-  0% {
-    top: -20px;
-    opacity: 0;
-  }
-  15% {
-    opacity: 1;
-  }
-  85% {
-    opacity: 1;
-  }
-  100% {
-    top: 48px;
-    opacity: 0;
-  }
+.dialog header {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.8rem;
 }
 
-/* --- Responsive adjustments ------------------------------------------- */
-
-@media (max-width: 768px) {
-  .content {
-    bottom: 18%;
-    padding: 0 20px;
-  }
-
-  .fgVideo {
-    object-position: center 22%;
-  }
-
-  .controls {
-    bottom: 92px;
-    right: 20px;
-  }
-
-  .glassButton {
-    width: 42px;
-    height: 42px;
-  }
-
-  .soundHint {
-    top: 20px;
-    right: 20px;
-    font-size: 10px;
-    padding: 8px 14px 8px 10px;
-  }
+.dialog h2 { font-size: 1rem; }
+.dialog a { color: var(--accent-blue-soft); display: inline-block; margin-top: 0.65rem; }
+.dialog video { display: block; width: 100%; max-height: 64dvh; background: #07040e; }
+.dialog button {
+  min-height: 44px;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 0.5rem;
+  color: inherit;
+  background: var(--glass-bg);
+  cursor: pointer;
 }
 
-@media (max-width: 420px) {
-  .nameLine {
-    font-size: clamp(32px, 10vw, 56px);
-  }
+@keyframes enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 760px) {
+  .stage { grid-template-columns: 1fr; padding-block: 6.5rem 2.6rem; gap: 2rem; }
+  .name { font-size: clamp(3.8rem, 12vw, 6rem); }
+  .frame { aspect-ratio: 16 / 10; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .soundHintPulse,
-  .scrollPulse {
-    animation: none;
-  }
-}
-
-.workLink {
-  display: inline-flex;
-  width: fit-content;
-  align-items: center;
-  min-height: 44px;
-  margin-top: 1.2rem;
-  padding: 0.65rem 1.15rem;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  background: var(--text-primary);
-  color: var(--bg-void);
-  font-weight: 600;
-  font-size: 0.95rem;
-  text-decoration: none;
-  pointer-events: auto;
-}
-
-.workLink:hover {
-  background: var(--accent-blue-soft);
+  .content, .media { animation: none; }
 }

@@ -148,3 +148,15 @@
     display: flex;
   }
 }
+
+.nav {
+  background: rgb(16 12 25 / 0.76);
+  border-bottom: 1px solid var(--glass-border);
+  backdrop-filter: blur(15px);
+}
+
+.mobileMenu { background: rgb(16 12 25 / 0.98); }
+.menuButton { min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+@media (min-width: 769px) {
+  .mobileMenu { display: none; }
+}

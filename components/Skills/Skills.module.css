@@ -2,7 +2,7 @@
 .skills {
   position: relative;
   background: var(--bg-void);
-  padding: clamp(96px, 14vw, 180px) clamp(20px, 6vw, 96px);
+  padding: clamp(4rem, 8vw, 7.5rem) clamp(1rem, 4vw, 4.5rem);
   border-top: 1px solid rgba(255, 255, 255, 0.06);
   overflow: hidden;
 }

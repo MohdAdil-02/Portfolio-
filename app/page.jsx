@@ -9,23 +9,18 @@ import Contact from "@/components/Contact/Contact";
 
 export default function HomePage() {
   return (
-    <main>
+    <>
+      <a className="skip-link" href="#main">Skip to content</a>
       <Nav />
-
-      <VideoIntro
-        eyebrow="Full-Stack Developer & AI Engineer"
-        firstName="Mohd Adil"
-        lastName="Ansari"
-        subtitle="I build AI-integrated web applications with React, Node.js, and modern LLM APIs — from full-stack products to search systems built from first principles."
-        nextSectionId="work"
-      />
-
-      <Work />
-      <About />
-      <Skills />
-      <Experience />
-      <Achievements />
-      <Contact />
-    </main>
+      <main id="main">
+        <VideoIntro />
+        <Work />
+        <About />
+        <Skills />
+        <Experience />
+        <Achievements />
+        <Contact />
+      </main>
+    </>
   );
 }

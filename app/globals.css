@@ -1,22 +1,24 @@
 :root {
+  color-scheme: dark;
+  --page-width: min(1240px, calc(100% - clamp(2rem, 8vw, 9rem)));
   /* --- Color tokens --- */
-  --bg-void: #05060a;
-  --bg-deep: #0b0d12;
-  --accent-ember: #ff7a3c;
-  --accent-ember-soft: #ffb27a;
-  --accent-blue: #4fa8ff;
-  --accent-blue-soft: #9fd0ff;
-  --text-primary: #f5f3ef;
-  --text-muted: rgba(245, 243, 239, 0.62);
-  --text-faint: rgba(245, 243, 239, 0.38);
+  --bg-void: #100c19;
+  --bg-deep: #151020;
+  --accent-ember: #ff996a;
+  --accent-ember-soft: #ffb995;
+  --accent-blue: #a68aff;
+  --accent-blue-soft: #d0bfff;
+  --text-primary: #faf7ff;
+  --text-muted: #beb4ce;
+  --text-faint: #a99cb9;
   --glass-bg: rgba(255, 255, 255, 0.06);
   --glass-bg-strong: rgba(255, 255, 255, 0.1);
   --glass-border: rgba(255, 255, 255, 0.14);
   --glass-blur: 18px;
 
   /* --- Type --- */
-  --font-display: "Anton", "Arial Narrow", sans-serif;
-  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
@@ -59,3 +61,23 @@ section[id] {
   outline: 2px solid var(--accent-blue-soft);
   outline-offset: 4px;
 }
+
+::selection {
+  background: var(--accent-blue-soft);
+  color: var(--bg-void);
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: 0.65rem;
+  left: 0.65rem;
+  padding: 0.8rem;
+  background: var(--accent-blue-soft);
+  color: var(--bg-void);
+  transform: translateY(-180%);
+}
+
+.skip-link:focus { transform: translateY(0); }
+
+body:has(dialog[open]) { overflow: hidden; }

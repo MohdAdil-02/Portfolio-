@@ -5,8 +5,8 @@ import styles from "./Nav.module.css";
 
 const LINKS = [
   { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
   { label: "Work", href: "#work" },
+  { label: "About", href: "#about" },
   { label: "Experience", href: "#experience" },
   { label: "Contact", href: "#contact" },
 ];
@@ -34,7 +34,7 @@ export default function Nav() {
         M<span className={styles.brandAccent}>A</span>A
       </a>
 
-      <nav className={styles.links}>
+      <nav className={styles.links} aria-label="Main navigation">
         {LINKS.map((link) => (
           <a
             key={link.href}
