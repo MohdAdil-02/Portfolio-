@@ -21,6 +21,43 @@ npm install
 `three` and `gsap` are already listed in `package.json`. ScrollTrigger
 ships inside the `gsap` package itself — no separate install needed.
 
+## Background / photo assets
+
+Following the reference site's pattern of layering real photos behind
+each section, this project expects these images (all optional — every
+one degrades gracefully to the existing gradient/glass background if
+missing, nothing breaks):
+
+| Path | Used in | Notes |
+|---|---|---|
+| `public/videos/hero-talking-head.mp4` | Hero | Your talking-head video (required for the hero to show anything other than the fallback message) |
+| `public/videos/hero-poster.webp` | Hero | First-frame poster shown before the video loads (optional) |
+| `public/images/about-photo.jpg` | About | Portrait, ~4:5 aspect ratio, shown beside your bio |
+| `public/images/project-website-builder.jpg` | Work, card 1 | Screenshot/thumbnail of the AI website builder |
+| `public/images/project-search-engine.jpg` | Work, card 2 | Screenshot/thumbnail of the search engine |
+| `public/images/project-hackathon.jpg` | Work, card 3 | Photo/screenshot from the hackathon |
+| `public/images/experience-bg.jpg.png` | Experience | Full-bleed background photo behind the timeline, rendered at 14% opacity + grayscale — a wide, moody/dark shot works best |
+| `public/images/footer-bg.jpg` | Contact footer | Full-bleed background behind the closing name signature, rendered at 8% opacity |
+
+Drop files in with those exact names and they appear automatically — no
+code changes needed. The `About` portrait and `Work` thumbnails use
+real `<img>` tags with an error handler, so a missing file just
+collapses that slot instead of showing a broken-image icon. The
+`Experience` and footer backgrounds are plain CSS `background-image`,
+so a missing file there is simply invisible with no visible error.
+
+## Hero video: auto-mute on completion
+
+The foreground hero video no longer uses the native `loop` attribute.
+`VideoIntro.jsx` listens for the video's `ended` event instead: once a
+full playthrough finishes, it mutes the video and restarts it from the
+beginning. Practically — the visual loop continues seamlessly forever,
+but the talking-head audio only plays once per unmute; it won't repeat
+every loop. If a visitor unmutes again mid-loop, it plays with sound
+until that loop ends, then mutes again. The ambient blurred background
+video is unaffected — it's always muted and loops natively since it's
+decorative only.
+
 ## 2. Add your video
 
 Your hero video should live at:
@@ -105,25 +142,39 @@ this code. `app/layout.jsx` already sets `suppressHydrationWarning` on
 `<body>` to silence it. Confirm by testing in an incognito window with
 extensions disabled; the warning disappears.
 
+## Structure — modeled on a reference cinematic portfolio
+
+The page structure follows the shape of a reference site
+(jyotisinha0526/cinematic-portfolio): a sticky nav, a full-bleed video
+hero, an About section with a scrolling skill marquee, a numbered
+"Featured Work" project showcase, a card-style Experience timeline with
+tag chips, an Achievements/impact stat section, and a bold closing CTA
+with a large name signature in the footer. All copy is pulled from your
+resume — see the "what's real vs. placeholder" note below.
+
 ## File map
 
 ```
 app/
   layout.jsx              Fonts (Anton / Inter / JetBrains Mono), globals, suppressHydrationWarning
   globals.css              Design tokens (color, type) + resets
-  page.jsx                 Assembles the full page: hero + all sections
+  page.jsx                 Assembles the full page: nav + hero + all sections
 
 components/
+  Nav/
+    Nav.jsx                 Sticky nav bar, scroll-to-section links, mobile menu
+    Nav.module.css
   VideoIntro/
     VideoIntro.jsx          Hero: video layers, GSAP timeline, controls, scroll indicator, error fallback
     VideoIntro.module.css   Cinematic styling, glassmorphism, responsive rules
   CinematicLayer/
     CinematicLayer.jsx      Three.js bokeh/particle overlay (self-disposing)
-  About/                    Summary + stat row
-  Skills/                   Grouped skill tags
-  Experience/                Timeline: hackathon, projects, education
+  About/                    Summary, scrolling skill marquee, stat row
+  Skills/                   Grouped skill tags (grid, by category)
+  Work/                     Numbered featured-project cards
+  Experience/                Card-style timeline: hackathon, certification, education, with tag chips
   Achievements/               Stat cards: hackathon delivery, certification, CGPA
-  Contact/                    Email/phone (live links) + social cards
+  Contact/                    Link cards + big CTA + closing footer signature
 
 next.config.js              Pins the Turbopack project root
 jsconfig.json                Defines the @/ import alias
@@ -131,18 +182,24 @@ jsconfig.json                Defines the @/ import alias
 
 ## Content — what's real vs. placeholder
 
-All resume-derived content (About, Skills, Experience, Achievements,
-contact email/phone) is pulled directly from the provided resume. One
-placeholder remains:
+All resume-derived content (About, Skills, Work, Experience,
+Achievements, contact email/phone) is pulled directly from your resume.
+Two placeholders remain:
 
-**`components/Contact/Contact.jsx`** — the LinkedIn, GitHub and LeetCode
+**`components/Contact/Contact.jsx`** — LinkedIn, GitHub and LeetCode
 links are `href="#"` because the resume text only had the labels, not
-the URLs (likely stripped when the PDF's hyperlinks were extracted as
-plain text). Replace them:
+the URLs. Replace them:
 ```js
 { label: "LinkedIn", value: "View profile", href: "https://linkedin.com/in/your-handle" },
 { label: "GitHub", value: "View profile", href: "https://github.com/your-handle" },
 { label: "LeetCode", value: "View profile", href: "https://leetcode.com/your-handle" },
+```
+
+**`components/Work/Work.jsx`** — each project's `href` is `"#"` (`View
+Code` / `View Details`). Point these at your actual GitHub repos once
+they're public:
+```js
+href: "https://github.com/your-handle/ai-website-builder",
 ```
 
 ## Design notes

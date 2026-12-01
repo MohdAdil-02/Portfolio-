@@ -10,15 +10,18 @@ gsap.registerPlugin(ScrollTrigger);
 const LINKS = [
   { label: "Email", value: "mohdadilansari02@gmail.com", href: "mailto:mohdadilansari02@gmail.com" },
   { label: "Phone", value: "+91 7266929361", href: "tel:+917266929361" },
-  { label: "LinkedIn", value: "View profile", href: "#" },
-  { label: "GitHub", value: "View profile", href: "#" },
-  { label: "LeetCode", value: "View profile", href: "#" },
+  { label: "LinkedIn", value: "View profile", href: "https://www.linkedin.com/in/mohd-adil-ansari-/" },
+  { label: "GitHub", value: "View profile", href: "https://github.com/MohdAdil-02" },
+  { label: "LeetCode", value: "View profile", href: "https://leetcode.com/u/MohdAdil02/" },
+  { label: "Instagram", value: "View profile", href: "https://www.instagram.com/md.adil_02/" },
 ];
 
 export default function Contact() {
   const sectionRef = useRef(null);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const ctx = gsap.context(() => {
       gsap.from(`.${styles.reveal}`, {
         y: 30,
@@ -57,9 +60,24 @@ export default function Contact() {
           ))}
         </div>
 
-        <p className={`${styles.footer} ${styles.reveal}`}>
-          Mohd Adil Ansari — Full-Stack Developer
-        </p>
+        <a
+          href="mailto:mohdadilansari02@gmail.com"
+          className={`${styles.bigCta} ${styles.reveal}`}
+        >
+          Let&apos;s talk
+        </a>
+      </div>
+
+      <div className={styles.footer}>
+        <div className={styles.footerBgImage} aria-hidden="true" />
+        <div className={styles.footerBgOverlay} aria-hidden="true" />
+        <h3 className={styles.footerName}>MOHD ADIL ANSARI</h3>
+        <div className={styles.footerBottom}>
+          <span>© 2026 Mohd Adil Ansari. All rights reserved.</span>
+          <span className={styles.footerTag}>
+            Designed &amp; developed with precision.
+          </span>
+        </div>
       </div>
     </section>
   );

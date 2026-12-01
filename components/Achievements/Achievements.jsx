@@ -32,6 +32,8 @@ export default function Achievements() {
   const sectionRef = useRef(null);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const ctx = gsap.context(() => {
       gsap.from(`.${styles.card}`, {
         y: 36,

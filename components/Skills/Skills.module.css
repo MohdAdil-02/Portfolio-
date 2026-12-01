@@ -1,14 +1,42 @@
+
 .skills {
   position: relative;
   background: var(--bg-void);
   padding: clamp(96px, 14vw, 180px) clamp(20px, 6vw, 96px);
   border-top: 1px solid rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.bgImage {
+  position: absolute;
+  inset: 0;
+  background-image: url("/images/skills-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  opacity: 0.30;
+  filter: grayscale(35%);
+  pointer-events: none;
+}
+
+.bgOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    var(--bg-void) 0%,
+    rgba(5, 6, 10, 0.55) 35%,
+    var(--bg-void) 100%
+  );
+  pointer-events: none;
 }
 
 .inner {
+  position: relative;
+  z-index: 1;
   max-width: 1100px;
   margin: 0 auto;
 }
+
 
 .eyebrow {
   font-family: var(--font-mono);

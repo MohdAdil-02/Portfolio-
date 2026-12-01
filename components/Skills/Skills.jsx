@@ -38,6 +38,8 @@ export default function Skills() {
   const sectionRef = useRef(null);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const ctx = gsap.context(() => {
       gsap.from(`.${styles.group}`, {
         y: 32,
@@ -57,6 +59,8 @@ export default function Skills() {
 
   return (
     <section id="skills" ref={sectionRef} className={styles.skills}>
+      <div className={styles.bgImage} aria-hidden="true" />
+      <div className={styles.bgOverlay} aria-hidden="true" />
       <div className={styles.inner}>
         <p className={styles.eyebrow}>Skills</p>
         <h2 className={styles.heading}>Tools I reach for</h2>

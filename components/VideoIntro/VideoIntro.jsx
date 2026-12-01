@@ -2,16 +2,18 @@
 
 import { useEffect, useRef, useState, useCallback } from "react";
 import gsap from "gsap";
-import CinematicLayer from "../CinematicLayer/CinematicLayer";
+import dynamic from "next/dynamic";
 import styles from "./VideoIntro.module.css";
 
+const CinematicLayer = dynamic(() => import("../CinematicLayer/CinematicLayer"), { ssr: false });
+
 const VIDEO_SRC = "/videos/hero-talking-head.mp4";
-const POSTER_SRC = undefined;
+const POSTER_SRC = "/videos/hero-poster.webp";
 
 export default function VideoIntro({
   eyebrow = "Frontend Engineer & Creative Developer",
-  firstName = "Mohd Adil",
-  lastName = "Ansari",
+  firstName = "Alex",
+  lastName = "Rivera",
   subtitle = "I design and build cinematic, high-performance interfaces where motion, sound and story meet the web.",
   nextSectionId = "next-section",
 }) {
@@ -26,10 +28,25 @@ export default function VideoIntro({
   const scrollIndicatorRef = useRef(null);
   const soundHintRef = useRef(null);
 
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const [showSoundHint, setShowSoundHint] = useState(true);
   const [videoError, setVideoError] = useState(false);
+  const [canAutoplay, setCanAutoplay] = useState(false);
+
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => {
+      setCanAutoplay(!motion.matches);
+      if (motion.matches) {
+        fgVideoRef.current?.pause();
+        bgVideoRef.current?.pause();
+      }
+    };
+    update();
+    motion.addEventListener("change", update);
+    return () => motion.removeEventListener("change", update);
+  }, []);
 
   const handleVideoError = useCallback(() => {
     setVideoError(true);
@@ -42,6 +59,8 @@ export default function VideoIntro({
 
   // --- GSAP entrance timeline -------------------------------------------------
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
         defaults: { ease: "power3.out" },
@@ -86,7 +105,7 @@ export default function VideoIntro({
 
   // --- Auto-hide the "tap for sound" badge after a few seconds --------------
   useEffect(() => {
-    if (!showSoundHint) return;
+    if (!canAutoplay || !showSoundHint) return;
     const timer = setTimeout(() => {
       gsap.to(soundHintRef.current, {
         autoAlpha: 0,
@@ -97,22 +116,31 @@ export default function VideoIntro({
       });
     }, 4500);
     return () => clearTimeout(timer);
-  }, [showSoundHint]);
+  }, [canAutoplay, showSoundHint]);
 
   // --- Controls -----------------------------------------------------
+  // Once the video completes one full playthrough, mute it, then continue
+  // the loop silently — avoids the talking-head audio repeating endlessly.
+  const handleVideoEnded = useCallback(() => {
+    const video = fgVideoRef.current;
+    if (!video) return;
+    video.muted = true;
+    setIsMuted(true);
+    video.currentTime = 0;
+    video.play().catch(() => {});
+  }, []);
+
   const togglePlay = useCallback(() => {
     const video = fgVideoRef.current;
     const bgVideo = bgVideoRef.current;
     if (!video) return;
 
     if (video.paused) {
-      video.play();
-      bgVideo?.play();
-      setIsPlaying(true);
+      video.play().catch(() => {});
+      if (bgVideo?.currentSrc) bgVideo.play().catch(() => {});
     } else {
       video.pause();
       bgVideo?.pause();
-      setIsPlaying(false);
     }
   }, []);
 
@@ -131,22 +159,22 @@ export default function VideoIntro({
   const scrollToNext = useCallback(() => {
     const target = document.getElementById(nextSectionId);
     if (target) {
-      target.scrollIntoView({ behavior: "smooth" });
+      target.scrollIntoView();
     } else {
-      window.scrollTo({ top: window.innerHeight, behavior: "smooth" });
+      window.scrollTo({ top: window.innerHeight });
     }
   }, [nextSectionId]);
 
   return (
-    <section ref={sectionRef} className={styles.hero} aria-label="Intro">
+    <section id="home" ref={sectionRef} className={styles.hero} aria-label="Intro">
       {/* Sticky pinned video stage */}
       <div className={styles.stage}>
         {/* Ambient blurred duplicate — sets the atmosphere */}
         <video
           ref={bgVideoRef}
           className={styles.bgVideo}
-          src={VIDEO_SRC}
-          autoPlay
+          src={canAutoplay ? VIDEO_SRC : undefined}
+          autoPlay={canAutoplay}
           loop
           muted
           playsInline
@@ -161,12 +189,14 @@ export default function VideoIntro({
           className={styles.fgVideo}
           src={VIDEO_SRC}
           poster={POSTER_SRC}
-          autoPlay
-          loop
+          autoPlay={canAutoplay}
+          onPlay={() => setIsPlaying(true)}
+          onPause={() => setIsPlaying(false)}
           muted={isMuted}
           playsInline
-          preload="auto"
+          preload="none"
           onError={handleVideoError}
+          onEnded={handleVideoEnded}
         />
 
         {/* Fallback shown if the video file is missing or unplayable, so the
@@ -187,10 +217,10 @@ export default function VideoIntro({
         <div className={styles.vignette} />
 
         {/* Three.js floating ember / bokeh layer */}
-        <CinematicLayer className={styles.particleLayer} />
+        {canAutoplay && <CinematicLayer className={styles.particleLayer} />}
 
         {/* Sound hint badge */}
-        {showSoundHint && (
+        {canAutoplay && showSoundHint && (
           <button
             ref={soundHintRef}
             type="button"
@@ -220,6 +250,7 @@ export default function VideoIntro({
           <p ref={subtitleRef} className={styles.subtitle}>
             {subtitle}
           </p>
+          <a className={styles.workLink} href={`#${nextSectionId}`}>Explore my work</a>
         </div>
 
         {/* Playback controls */}

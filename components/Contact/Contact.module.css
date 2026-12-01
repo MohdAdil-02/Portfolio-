@@ -1,13 +1,15 @@
 .contact {
   position: relative;
   background: var(--bg-deep);
-  padding: clamp(96px, 16vw, 200px) clamp(20px, 6vw, 96px);
+  padding-top: clamp(96px, 16vw, 200px);
   border-top: 1px solid rgba(255, 255, 255, 0.06);
+  overflow: hidden;
 }
 
 .inner {
   max-width: 780px;
   margin: 0 auto;
+  padding: 0 clamp(20px, 6vw, 96px);
   text-align: left;
 }
 
@@ -43,7 +45,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 14px;
-  margin-bottom: clamp(64px, 8vw, 96px);
+  margin-bottom: clamp(56px, 7vw, 80px);
 }
 
 .linkCard {
@@ -78,9 +80,83 @@
   color: var(--text-primary);
 }
 
+.bigCta {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bg-void);
+  background: var(--accent-ember-soft);
+  padding: 16px 34px;
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: 0 0 40px rgba(255, 178, 122, 0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  margin-bottom: clamp(64px, 8vw, 96px);
+}
+
+.bigCta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 56px rgba(255, 178, 122, 0.35);
+}
+
 .footer {
+  position: relative;
+  padding: clamp(48px, 8vw, 96px) clamp(20px, 6vw, 96px) 40px;
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+}
+
+.footerBgImage {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(ellipse at 80% 65%, rgb(79 168 255 / 0.35), transparent 60%);
+  background-size: cover;
+  background-position: center;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.footerBgOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(11, 13, 18, 0.4),
+    var(--bg-deep) 70%
+  );
+  pointer-events: none;
+}
+
+.footerName {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-size: clamp(40px, 9vw, 120px);
+  line-height: 1;
+  color: var(--text-primary);
+  opacity: 0.9;
+  letter-spacing: -0.01em;
+  margin-bottom: 24px;
+  word-break: break-word;
+}
+
+.footerBottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
   font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
+  color: var(--text-faint);
+}
+
+.footerTag {
   color: var(--text-faint);
 }
